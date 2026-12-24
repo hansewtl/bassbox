@@ -36,6 +36,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 details{border-radius:26px;margin-top:16px}summary{list-style:none;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;font-weight:600;cursor:pointer;border-radius:24px}
 summary::-webkit-details-marker{display:none}summary:after{content:"";width:9px;height:9px;border:solid var(--mu);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s;margin:-4px 4px 0 0}
 details[open]>summary:after{transform:rotate(225deg);margin-top:4px}.in{padding:0 22px 24px}.in>label:first-child{margin-top:0}
+#ex{margin-top:0;cursor:pointer}#ex>span{align-items:center}#ex strong,#ex i{display:block;font-style:normal}#ex strong{font-size:22px;letter-spacing:-.018em}#ex:has(:checked){box-shadow:var(--ed),inset 0 0 0 1.5px #ffffffb3}
 .row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px}
 .btn{display:block;width:100%;border:0;border-radius:14px;background:#fff;color:#000;font:inherit;font-weight:600;min-height:50px;margin-top:14px;padding:0 18px}
 .btn.g{background:var(--fill);color:#fff}
@@ -50,7 +51,8 @@ html:not(.los) .dim,html:not(.los) #sd,html:not(.los) #an,html.los #vb{display:n
 <div class="top"><h1>BassBox</h1><input class="sw" type="checkbox" id="an" aria-label="Effekt an oder aus"></div>
 <section class="card" id="vb"><h2>Mit der Box verbinden</h2><p class="mu" id="vt" role="status"></p><button class="btn" id="vk">Verbinden</button></section>
 <div class="dim">
-<section class="card" id="now" style="margin-top:0">
+<label class="card" id="ex"><span><span><strong>Bass ergänzen</strong><i class="mu">Für Songs mit wenig Bass</i></span><input class="sw" type="checkbox" id="extra"></span></label>
+<section class="card" id="now">
 <p id="ti">Verbinde …</p><p id="ar"></p>
 <p id="st"></p><div id="lb" hidden><i></i></div>
 <div id="vl" hidden><svg id="vs" viewBox="0 0 300 64" role="img" aria-label="Bassverlauf im Song: hell nach der Anpassung, dunkel im Original"></svg><p class="mu"><i class="q"></i>Original<i class="q w"></i>Angepasst</p></div>
@@ -127,7 +129,7 @@ $("gr").innerHTML=[0,6,-6,-12].map(d=>`<line x1="14" x2="306" y1="${Y(d)}" y2="$
 function curve(){const v=k=>+$(k).value,p=[];for(let x=14;x<=306;x+=2){const f=F(x);p.push(x+","+Math.min(166,Y(pk(f,v("freq"),.9,v("bass"))+pk(f,v("nfreq"),4,v("ndb"))+hp(f))).toFixed(1))}
 $("li").setAttribute("d","M"+p.join("L"));$("fa").setAttribute("d","M14,166L"+p.join("L")+"L306,166Z");$("hd").setAttribute("transform",`translate(${X(v("freq"))},${Y(v("bass"))})`)}
 function show(w){const all=first||!hold;W=w;first=0;if(all){R.forEach(r=>{$(r[1]).value=w[r[1]];fill(r[1])});curve()}
-$("an").checked=!!w.an;$("phase").checked=!!w.phase;if(!$("mt").dataset.j)$("mt").textContent=w.mess?"Messton stoppen":"Messton starten";document.body.className=w.an?"":"off";
+$("an").checked=!!w.an;$("phase").checked=!!w.phase;$("extra").checked=!!w.extra;if(!$("mt").dataset.j)$("mt").textContent=w.mess?"Messton stoppen":"Messton starten";document.body.className=w.an?"":"off";
 document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",Object.entries(P[b.dataset.p]).every(([k,v])=>Math.abs(w[k]-v)<.05)));
 const l=w.limit>.5;$("lim").className="mu"+(l?" w":"");$("lim").textContent=l?"Limiter schützt: −"+w.limit.toFixed(1).replace(".",",")+" dB":"Sauber, noch Reserve";
 $("bts").textContent=["Kopple dein iPhone, damit die Box jeden Song erkennt.","Gekoppelt, zurzeit nicht verbunden.","Verbunden. Songs werden automatisch erkannt.","Verbunden, aber das iPhone meldet keine Songs. Lösche die Kopplung hier und am iPhone und kopple neu."][w.bt];
@@ -142,7 +144,7 @@ const post=(u,o)=>({method:"POST",body:new URLSearchParams(o)}),set=o=>call("/se
 const hd=$("hd");hd.onpointerdown=e=>{hold=1;hd.setPointerCapture(e.pointerId)};
 hd.onpointermove=e=>{if(!hd.hasPointerCapture(e.pointerId))return;const b=$("cv").getBoundingClientRect(),k=320/b.width;$("freq").value=F((e.clientX-b.left)*k);$("bass").value=12-((e.clientY-b.top)*k-12)/5;fill("freq");fill("bass");curve()};
 hd.onpointerup=hd.onpointercancel=async()=>{await set({freq:$("freq").value,bass:$("bass").value});hold=0};
-for(const k of["an","phase"])$(k).onchange=()=>set({[k]:$(k).checked?1:0});
+for(const k of["an","phase","extra"])$(k).onchange=()=>set({[k]:$(k).checked?1:0});
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>set(P[b.dataset.p]));
 let mz;$("mt").onclick=()=>{const b=$("mt");clearTimeout(mz);if(W.mess||b.dataset.j){delete b.dataset.j;call("/messton",post(0,{}))}else{b.dataset.j=1;b.textContent="Subwoofer abgeklemmt? Nochmal tippen";mz=setTimeout(()=>{delete b.dataset.j;b.textContent="Messton starten"},5000)}};
 const zwei=(id,u,t)=>{const b=$(id),o=b.textContent;let z;b.onclick=()=>{if(b.dataset.j){clearTimeout(z);delete b.dataset.j;b.textContent=o;call(u,post(0,{}));msg(t)}else{b.dataset.j=1;b.textContent="Wirklich löschen? Nochmal tippen";z=setTimeout(()=>{delete b.dataset.j;b.textContent=o},4000)}}};
