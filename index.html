@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="de" style="background:#000"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BassBox">
+<meta name="theme-color" content="#000"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>BassBox</title><style>
+:root{color-scheme:dark;--bg:#000;--tx:#fff;--mu:#a3a3a8;--line:#ffffff24;--fill:#ffffff1f;--ac:#fff;--er:#fff;
+--gl:linear-gradient(150deg,#ffffff24,#ffffff0d 45%,#ffffff12);--ed:inset 0 1px 0 #ffffff4d,inset 0 0 0 1px #ffffff1a,0 24px 48px -16px #000c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 42% at 88% 4%,#8a8a90 0,#0000 70%),radial-gradient(80% 38% at 0 46%,#4c4c52 0,#0000 72%),radial-gradient(95% 36% at 100% 96%,#66666c 0,#0000 70%),#000}
+.card,details,.seg,#ms{background:var(--gl);box-shadow:var(--ed);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px)}
+body{margin:0;min-height:100vh;background:none;color:var(--tx);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:520px;margin:auto;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 48px)}
+h1{font-size:34px;font-weight:700;letter-spacing:-.022em;margin:0;line-height:1.1}h2{font-size:22px;font-weight:700;letter-spacing:-.018em;margin:0}
+p{margin:0}.mu{color:var(--mu);font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.card{border-radius:26px;padding:22px;margin-top:16px}
+.sw{appearance:none;-webkit-appearance:none;margin:0;width:51px;height:31px;flex:none;border-radius:31px;background:var(--fill);box-shadow:inset 0 0 0 1px #ffffff2e;position:relative;transition:background .25s;cursor:pointer}
+.sw:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0003;transition:transform .25s cubic-bezier(.3,1.3,.6,1)}
+.sw:checked{background:#fff}.sw:checked:after{transform:translateX(20px);background:#000}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+#now{position:relative;overflow:hidden;isolation:isolate}
+#ti{font-size:26px;font-weight:700;letter-spacing:-.015em;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#ar{opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#st{margin-top:16px;font-size:15px;font-weight:500}#lb{height:4px;border-radius:4px;background:#fff3;margin-top:8px;overflow:hidden}#lb i{display:block;height:100%;background:#fff;border-radius:4px;transition:width .8s}
+#now label{margin-top:18px}
+.seg{display:flex;border-radius:18px;padding:4px;margin-top:16px}
+.seg button{flex:1;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:500;padding:0 4px;min-height:44px;border-radius:14px;transition:background .2s}
+.seg [aria-pressed=true]{background:#fff;color:#000;font-weight:600}
+label{display:block;margin-top:22px}label>span{display:flex;justify-content:space-between;gap:12px}label b{font-weight:500;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}#now label b{color:#fffc}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--ac) var(--p,0%),var(--fill) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003,0 4px 12px #0003}
+#cv{display:block;width:100%;margin-top:14px;overflow:visible;user-select:none;-webkit-user-select:none}
+#cv text{fill:var(--mu);font-size:11px}#hd{cursor:grab;touch-action:none}
+#lim{display:flex;align-items:center;gap:8px;margin-top:12px}#lim:before{content:"";width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mu);flex:none}#lim.w,#lim.x{color:#fff}#lim.w:before{background:#fff;box-shadow:0 0 10px #fff}#lim.x:before{background:#fff;border-radius:2px;transform:rotate(45deg) scale(.85);box-shadow:none}
+details{border-radius:26px;margin-top:16px}summary{list-style:none;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;font-weight:600;cursor:pointer;border-radius:24px}
+summary::-webkit-details-marker{display:none}summary:after{content:"";width:9px;height:9px;border:solid var(--mu);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s;margin:-4px 4px 0 0}
+details[open]>summary:after{transform:rotate(225deg);margin-top:4px}.in{padding:0 22px 24px}.in>label:first-child{margin-top:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:#fff;color:#000;font:inherit;font-weight:600;min-height:50px;margin-top:14px;padding:0 18px}
+.btn.g{background:var(--fill);color:#fff}
+ol{padding-left:22px;margin:12px 0;color:var(--mu);font-size:15px}ol li{margin:7px 0}
+#ms{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,90px);opacity:0;background-color:#1c1c1ee6;color:#fff;font-size:15px;font-weight:500;border-radius:22px;padding:12px 20px;width:max-content;max-width:calc(100% - 40px);transition:.35s;pointer-events:none}#ms.on{transform:translate(-50%,0);opacity:1}
+#vs{display:block;width:100%;margin:18px 0 8px}.q{display:inline-block;width:9px;height:9px;border-radius:3px;background:#ffffff4d;margin-right:7px}.q.w{background:#fff;margin-left:18px}
+.off .dim{opacity:.4}.dim{transition:opacity .3s}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html:not(.los) .dim,html:not(.los) #sd,html:not(.los) #an,html.los #vb{display:none}
+#vb{margin-top:0}#vb p{margin-top:8px}.btn:disabled{opacity:.45}
+</style></head><body><main>
+<div class="top"><h1>BassBox</h1><input class="sw" type="checkbox" id="an" aria-label="Effekt an oder aus"></div>
+<section class="card" id="vb"><h2>Mit der Box verbinden</h2><p class="mu" id="vt" role="status"></p><button class="btn" id="vk">Verbinden</button></section>
+<div class="dim">
+<section class="card" id="now" style="margin-top:0">
+<p id="ti">Verbinde …</p><p id="ar"></p>
+<p id="st"></p><div id="lb" hidden><i></i></div>
+<div id="vl" hidden><svg id="vs" viewBox="0 0 300 64" role="img" aria-label="Bassverlauf im Song: hell nach der Anpassung, dunkel im Original"></svg><p class="mu"><i class="q"></i>Original<i class="q w"></i>Angepasst</p></div>
+<label id="wl" hidden><span>Bass nur in diesem Song<b id="v_wunsch"></b></span><input type="range" id="wunsch" min="-6" max="6" step="1"></label></section>
+<div class="seg" role="group" aria-label="Voreinstellung"><button data-p="0">Sauber</button><button data-p="1">Ballert</button><button data-p="2">Schonend</button></div>
+<section class="card"><h2>Klangkurve</h2><p class="mu">Zieh den Punkt: hoch für mehr Bass, zur Seite für die Tonhöhe.</p>
+<svg id="cv" viewBox="0 0 320 190" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".38"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs>
+<g id="gr"></g><path id="fa" fill="url(#g)"/><path id="li" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #fff9)"/>
+<g id="hd"><circle r="26" fill="transparent"/><circle r="17" fill="#ffffff2e" stroke="#ffffff80"/><circle r="9" fill="#fff"/></g></svg>
+<p class="mu" id="lim" role="status">Verbinde …</p><div id="s1"></div></section>
+<details><summary>Feineinstellung</summary><div class="in"><div id="s2"></div>
+<div class="row"><div>Phase drehen<p class="mu">Nimm die Stellung mit mehr Bass am Fahrersitz.</p></div><input class="sw" type="checkbox" id="phase" aria-label="Phase drehen"></div>
+<div class="row"><div>Messton 50 Hz<p class="mu">Nur zum Einstellen der Endstufe, mit abgeklemmtem Subwoofer. Endet nach 60 Sekunden.</p></div></div><button class="btn g" id="mt">Messton starten</button></div></details>
+</div>
+<details id="sd"><summary>iPhone und Songs</summary><div class="in"><p id="bts"></p>
+<ol id="how"><li>Öffne am iPhone <b>Einstellungen → Bluetooth</b>.</li><li>Tippe auf <b>BassBox</b> und dann auf „Koppeln“.</li><li>Spiel einen Song ab. Er erscheint oben.</li></ol>
+<button class="btn g" id="ek">Kopplung löschen</button>
+<div class="row"><div>Gelernte Songs<p class="mu">Die Box merkt sich bis zu 300.</p></div><b id="gl"></b></div><button class="btn g" id="vg">Gelernte Songs löschen</button></div></details>
+</main><div id="ms" role="alert"></div>
+<script>
+// ---------- Bluetooth statt WLAN ----------
+const DIENST="b0550001-7a3e-4c1d-9b52-6d1f0e8a2c40",MERKMAL="b0550002-7a3e-4c1d-9b52-6d1f0e8a2c40";
+let ch=null,dev=null,kette=Promise.resolve(),pannen=0,sucht=0;
+const warte=t=>new Promise(r=>setTimeout(r,t)),frist=(p,t)=>Promise.race([p,warte(t).then(()=>{throw new Error("Zeit")})]);
+// Wie fetch(), aber per Bluetooth und immer nur ein Befehl gleichzeitig
+function box(u,o){const p=kette.then(()=>frist(befehl(u,o),8000));kette=p.catch(()=>{});return p}
+async function befehl(u,o){const c=ch;if(!c)throw new Error("getrennt");const sende=t=>c.writeValue(new TextEncoder().encode(t));let j;
+if(u=="/verlauf"){await sende(u);const d=await c.readValue();if(d.byteLength!=384)throw new Error("Verlauf");j=[...new Int8Array(d.buffer,d.byteOffset,384)]}
+else{if(o){const b=o.body.toString();await sende(b?u+"?"+b:u);await warte(60)}j=JSON.parse(new TextDecoder().decode(await c.readValue()))}
+return{ok:true,json:async()=>j}}
+function status(t,frei){document.documentElement.classList.toggle("los",!!ch);$("vt").textContent=t;$("vk").disabled=!frei}
+async function verbinde(d){dev=d;if(!d.bbHoert){d.bbHoert=1;d.addEventListener("gattserverdisconnected",getrennt)}
+const g=await frist(d.gatt.connect(),15000),s=await frist(g.getPrimaryService(DIENST),10000),c=await frist(s.getCharacteristic(MERKMAL),10000);
+kette=Promise.resolve();pannen=0;hold=0;first=1;ch=c;status("",true);call("/werte")}
+async function getrennt(){if(!ch||sucht)return;ch=null;sucht=1;
+for(let i=0;i<6&&!ch;i++){status("Verbindung unterbrochen. Ich verbinde neu …",false);await warte(i?3000:800);try{await verbinde(dev)}catch(e){}}
+sucht=0;if(!ch)status("Die Box ist gerade nicht erreichbar. Ist sie eingeschaltet?",true)}
+async function auswaehlen(){if(sucht)return;sucht=1;status("Wähle in der Liste „BassBox“ aus.",false);
+try{const d=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[DIENST]});   // mit Filter findet Bluefy nichts
+status("Verbinde …",false);await verbinde(d)}
+catch(e){ch=null;status(e.name=="NotFoundError"||e.name=="AbortError"?"Keine Box ausgewählt.":"Das hat nicht geklappt. Prüfe, ob „BassBox“ unter Einstellungen → Bluetooth verbunden ist, und wähle dann „BassBox“ in der Liste.",true)}
+sucht=0}
+async function btStart(){$("vk").onclick=auswaehlen;
+if(!navigator.bluetooth){status("Öffne diese Seite in der App „Bluefy“. Safari kann kein Bluetooth.",false);return}
+status("Tippe auf Verbinden und wähle „BassBox“ aus.",true);
+if(!navigator.bluetooth.getDevices)return;            // falls sich der Browser die Box gemerkt hat
+try{const d=(await frist(navigator.bluetooth.getDevices(),3000)).find(d=>d.name=="BassBox");if(!d||sucht||ch)return;
+sucht=1;status("Verbinde …",false);try{await verbinde(d)}catch(e){ch=null;status("Tippe auf Verbinden und wähle „BassBox“ aus.",true)}sucht=0}catch(e){}}
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg",de=(x,d=1)=>(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(d).replace(".",",");
+const R=[["s1","oktave","Tiefgang",0,100,5,"%"],["s1","gleich","Songs angleichen",0,100,5,"%"],["s1","ziel","Bassmenge",50,250,5,"%"],
+["s2","bass","Bass",0,9,.5,"dB"],["s2","freq","Bass-Frequenz",35,80,1,"Hz"],["s2","trim","Eingangspegel",20,100,5,"%"],["s2","ndb","Dröhnen absenken",-12,0,1,"dB"],["s2","nfreq","Dröhn-Frequenz",30,90,1,"Hz"]];
+const P=[{bass:2,oktave:0,gleich:75,ziel:120},{bass:6,oktave:40,gleich:85,ziel:160},{bass:0,oktave:0,gleich:50,ziel:90}];
+let W={},busy=0,hold=0,first=1,mt;
+for(const g of["s1","s2"])$(g).innerHTML=R.filter(r=>r[0]==g).map(([,k,n,a,b,c])=>`<label><span>${n}<b id="v_${k}"></b></span><input type="range" id="${k}" min="${a}" max="${b}" step="${c}"></label>`).join("");
+function msg(t){$("ms").textContent=t;$("ms").className="on";clearTimeout(mt);mt=setTimeout(()=>$("ms").className="",2800)}
+function fill(k){const e=$(k);e.style.setProperty("--p",(e.value-e.min)/(e.max-e.min)*100+"%");const r=R.find(r=>r[1]==k);
+$("v_"+k).textContent=r?(r[6]=="dB"?de(+e.value,r[5]<1?1:0):e.value)+" "+r[6]:+e.value?de(+e.value,0)+" dB":"wie immer"}
+// Bassverlauf: 60 Balken, hinten Original, vorn nach der Anpassung
+let V=null,vid="",vt=0;
+async function verlauf(s){const id=s?s.titel+s.artist:"";if(id!=vid){vid=id;V=null;vt=0}if(s&&Date.now()-vt>8000){vt=Date.now();try{const r=await box("/verlauf");if(r.ok&&id==vid)V=await r.json()}catch(e){}}
+const ok=s&&V&&s.dauer>0&&V.some(v=>v>-127);$("vl").hidden=!ok;if(!ok)return;
+const e=V.filter(v=>v>-127).map(v=>10**(v/20)),m=10*Math.log10(e.reduce((a,b)=>a+b)/e.length),z=20*Math.log10(W.ziel/100),n=60,dt=s.dauer/n;let h="";
+for(let i=0;i<n;i++){const a=V.slice(Math.floor(i*dt),Math.max(Math.floor(i*dt)+1,Math.floor((i+1)*dt))).filter(v=>v>-128),x=i*5+.5,past=(i+1)*dt<s.pos;
+const b=a.filter(v=>v>-127);if(!b.length){h+=`<rect x="${x}" y="61" width="4" height="3" rx="1.5" fill="#fff" opacity=".22"/>`;continue}
+const v=b.reduce((p,c)=>p+c)/b.length/2,g=Math.max(-12,Math.min(12,W.gleich/100*(z-v))),H=d=>Math.max(4,Math.min(64,34+d*2));const o=H(v),k=H(v+g);
+h+=`<rect x="${x}" y="${64-o}" width="4" height="${o}" rx="2" fill="#fff" opacity=".28"/><rect x="${x}" y="${64-k}" width="4" height="${k}" rx="2" fill="#fff" opacity="${past?1:.62}"/>`}
+$("vs").innerHTML=h}
+// Klangkurve
+const X=f=>14+292*Math.log(f/20)/Math.log(10),Y=d=>12+(12-d)*150/30,F=x=>20*Math.pow(10,(x-14)/292);
+function bq(b,a,w){const m=c=>{let r=0,i=0;c.forEach((v,n)=>{r+=v*Math.cos(n*w);i-=v*Math.sin(n*w)});return r*r+i*i};return 10*Math.log10(m(b)/m(a))}
+function pk(f,f0,q,d){const A=10**(d/40),w=2*Math.PI*f0/44100,c=Math.cos(w),s=Math.sin(w)/2/q;return bq([1+s*A,-2*c,1-s*A],[1+s/A,-2*c,1-s/A],2*Math.PI*f/44100)}
+const hp=f=>-10*Math.log10(1+(30/f)**8);
+$("gr").innerHTML=[0,6,-6,-12].map(d=>`<line x1="14" x2="306" y1="${Y(d)}" y2="${Y(d)}" stroke="var(--line)" stroke-width="${d?.6:1.2}"/>`).join("")+[20,40,60,100,200].map(f=>`<text x="${X(f)}" y="184" text-anchor="middle">${f}${f==200?" Hz":""}</text>`).join("");
+function curve(){const v=k=>+$(k).value,p=[];for(let x=14;x<=306;x+=2){const f=F(x);p.push(x+","+Math.min(166,Y(pk(f,v("freq"),.9,v("bass"))+pk(f,v("nfreq"),4,v("ndb"))+hp(f))).toFixed(1))}
+$("li").setAttribute("d","M"+p.join("L"));$("fa").setAttribute("d","M14,166L"+p.join("L")+"L306,166Z");$("hd").setAttribute("transform",`translate(${X(v("freq"))},${Y(v("bass"))})`)}
+function show(w){const all=first||!hold;W=w;first=0;if(all){R.forEach(r=>{$(r[1]).value=w[r[1]];fill(r[1])});curve()}
+$("an").checked=!!w.an;$("phase").checked=!!w.phase;if(!$("mt").dataset.j)$("mt").textContent=w.mess?"Messton stoppen":"Messton starten";document.body.className=w.an?"":"off";
+document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",Object.entries(P[b.dataset.p]).every(([k,v])=>Math.abs(w[k]-v)<.05)));
+const l=w.limit>.5;$("lim").className="mu"+(l?" w":"");$("lim").textContent=l?"Limiter schützt: −"+w.limit.toFixed(1).replace(".",",")+" dB":"Sauber, noch Reserve";
+$("bts").textContent=["Kopple dein iPhone, damit die Box jeden Song erkennt.","Gekoppelt, zurzeit nicht verbunden.","Verbunden. Songs werden automatisch erkannt.","Verbunden, aber das iPhone meldet keine Songs. Lösche die Kopplung hier und am iPhone und kopple neu."][w.bt];
+$("how").hidden=w.bt!=0;$("ek").hidden=w.bt==0;$("gl").textContent=w.gelernt;
+const s=w.song,a=de(w.auto)+" dB";$("ti").textContent=s?s.titel:"Automatik aktiv";$("ar").textContent=s?s.artist:"Passt den Bass live an";
+$("st").textContent=!s?"Bass gerade "+a:!s.spielt?"Pausiert":s.bekannt?"Song erkannt · Bass jetzt "+a:s.lernt<100?"Lernt diesen Song …":"Gelernt · nächstes Mal sofort passend";
+$("lb").hidden=!s||s.bekannt||!s.spielt||s.lernt>=100;if(s)$("lb").firstChild.style.width=s.lernt+"%";
+verlauf(s);$("wl").hidden=!s;if(s&&!hold){$("wunsch").value=s.wunsch;fill("wunsch")}}
+async function call(u,o){busy++;const me=++call.n;try{const r=await box(u,o);if(!r.ok)throw 0;const j=await r.json();pannen=0;if(me==call.n)show(j)}catch(e){if(ch&&++pannen>3)getrennt();$("lim").className="mu x";$("lim").textContent="Keine Verbindung zur Box";if(first)$("ti").textContent="Keine Verbindung"}busy--}call.n=0;
+const post=(u,o)=>({method:"POST",body:new URLSearchParams(o)}),set=o=>call("/set",post(0,o));
+[...R.map(r=>r[1]),"wunsch"].forEach(k=>{const e=$(k);e.oninput=()=>{hold=1;fill(k);curve()};e.onchange=async()=>{await(k=="wunsch"?call("/song",post(0,{wunsch:e.value})):set({[k]:e.value}));hold=0}});
+const hd=$("hd");hd.onpointerdown=e=>{hold=1;hd.setPointerCapture(e.pointerId)};
+hd.onpointermove=e=>{if(!hd.hasPointerCapture(e.pointerId))return;const b=$("cv").getBoundingClientRect(),k=320/b.width;$("freq").value=F((e.clientX-b.left)*k);$("bass").value=12-((e.clientY-b.top)*k-12)/5;fill("freq");fill("bass");curve()};
+hd.onpointerup=hd.onpointercancel=async()=>{await set({freq:$("freq").value,bass:$("bass").value});hold=0};
+for(const k of["an","phase"])$(k).onchange=()=>set({[k]:$(k).checked?1:0});
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>set(P[b.dataset.p]));
+let mz;$("mt").onclick=()=>{const b=$("mt");clearTimeout(mz);if(W.mess||b.dataset.j){delete b.dataset.j;call("/messton",post(0,{}))}else{b.dataset.j=1;b.textContent="Subwoofer abgeklemmt? Nochmal tippen";mz=setTimeout(()=>{delete b.dataset.j;b.textContent="Messton starten"},5000)}};
+const zwei=(id,u,t)=>{const b=$(id),o=b.textContent;let z;b.onclick=()=>{if(b.dataset.j){clearTimeout(z);delete b.dataset.j;b.textContent=o;call(u,post(0,{}));msg(t)}else{b.dataset.j=1;b.textContent="Wirklich löschen? Nochmal tippen";z=setTimeout(()=>{delete b.dataset.j;b.textContent=o},4000)}}};
+zwei("vg","/vergessen","Gelernte Songs gelöscht");zwei("ek","/entkoppeln","Kopplung gelöscht. Entferne sie auch am iPhone.");
+btStart();setInterval(()=>{if(ch&&!busy&&!hold&&!document.hidden)call("/werte")},1500);
+</script></body></html>
