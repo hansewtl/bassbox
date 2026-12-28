@@ -1,53 +1,63 @@
 <!DOCTYPE html><html lang="de" style="background:#000"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BassBox">
-<meta name="theme-color" content="#000"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#080001"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>BassBox</title><style>
-:root{color-scheme:dark;--bg:#000;--tx:#fff;--mu:#a3a3a8;--line:#ffffff24;--fill:#ffffff1f;--ac:#fff;--er:#fff;
---gl:linear-gradient(150deg,#ffffff24,#ffffff0d 45%,#ffffff12);--ed:inset 0 1px 0 #ffffff4d,inset 0 0 0 1px #ffffff1a,0 24px 48px -16px #000c}
+:root{color-scheme:dark;--bg:#000;--tx:#fff;--mu:#d79a98;--line:#ff3a3a33;--fill:#ff4a4a2b;--ac:#ff2d2f;--er:#fff;--gluh:0 0 14px #ff1f24a6;
+--gl:linear-gradient(150deg,#ff3a3a33,#5a060a40 45%,#ff2a2a1f);--ed:inset 0 1px 0 #ff8a8a73,inset 0 0 0 1px #ff3a3a38,0 24px 48px -16px #000c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 42% at 88% 4%,#8a8a90 0,#0000 70%),radial-gradient(80% 38% at 0 46%,#4c4c52 0,#0000 72%),radial-gradient(95% 36% at 100% 96%,#66666c 0,#0000 70%),#000}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 50%,#ff2a2e1c 0 .8px,#0000 1.2px) 0 0/4px 4px,radial-gradient(80% 38% at 0 50%,#5c0509 0,#0000 72%),radial-gradient(95% 36% at 100% 98%,#8c0a10 0,#0000 70%),#050001}
+/* Nachtfahrt oben: grobe Leuchtpunkte wie im Bildschirmschoner */
+#sz{position:absolute;inset:0 0 auto;height:255px;z-index:-1;overflow:hidden;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000);transition:opacity .4s}
+#sz canvas{display:block;width:100%;height:100%;image-rendering:pixelated}#sz:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#0000 48%,#000a 78%) 0 0/3px 3px}
+.off #sz{opacity:.3}
 .card,details,.seg,#ms{background:var(--gl);box-shadow:var(--ed);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px)}
 body{margin:0;min-height:100vh;background:none;color:var(--tx);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:520px;margin:auto;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 48px)}
-h1{font-size:34px;font-weight:700;letter-spacing:-.022em;margin:0;line-height:1.1}h2{font-size:22px;font-weight:700;letter-spacing:-.018em;margin:0}
+h1,h2,#ti,#ex strong{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;letter-spacing:0}
+h1,h2,#ex strong{transform:scaleX(1.18);transform-origin:0 50%;width:max-content;max-width:84%}h1{font-size:32px;margin:0;line-height:1.1;text-shadow:0 0 18px #ff2a2e,0 0 3px #ff2a2e}h2{font-size:20px;margin:0}
 p{margin:0}.mu{color:var(--mu);font-size:15px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:164px}
 .card{border-radius:26px;padding:22px;margin-top:16px}
 .sw{appearance:none;-webkit-appearance:none;margin:0;width:51px;height:31px;flex:none;border-radius:31px;background:var(--fill);box-shadow:inset 0 0 0 1px #ffffff2e;position:relative;transition:background .25s;cursor:pointer}
 .sw:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0003;transition:transform .25s cubic-bezier(.3,1.3,.6,1)}
-.sw:checked{background:#fff}.sw:checked:after{transform:translateX(20px);background:#000}
-:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.sw:checked{background:#f01c22;box-shadow:inset 0 0 0 1px #ff8a8a80,var(--gluh)}.sw:checked:after{transform:translateX(20px)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #now{position:relative;overflow:hidden;isolation:isolate}
-#ti{font-size:26px;font-weight:700;letter-spacing:-.015em;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#ti{font-size:26px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #ar{opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#st{margin-top:16px;font-size:15px;font-weight:500}#lb{height:4px;border-radius:4px;background:#fff3;margin-top:8px;overflow:hidden}#lb i{display:block;height:100%;background:#fff;border-radius:4px;transition:width .8s}
+#st{margin-top:16px;font-size:15px;font-weight:500}#lb{height:4px;border-radius:4px;background:#fff3;margin-top:8px;overflow:hidden}#lb i{display:block;height:100%;background:var(--ac);box-shadow:var(--gluh);border-radius:4px;transition:width .8s}
 #now label{margin-top:18px}
 .seg{display:flex;border-radius:18px;padding:4px;margin-top:16px}
 .seg button{flex:1;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:500;padding:0 4px;min-height:44px;border-radius:14px;transition:background .2s}
-.seg [aria-pressed=true]{background:#fff;color:#000;font-weight:600}
-label{display:block;margin-top:22px}label>span{display:flex;justify-content:space-between;gap:12px}label b{font-weight:500;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}#now label b{color:#fffc}
+.seg [aria-pressed=true]{background:linear-gradient(#e3171d,#c00d13);color:#fff;font-weight:600;box-shadow:inset 0 1px 0 #ff9a9a99,var(--gluh)}
+label{display:block;margin-top:22px}label>span{display:flex;justify-content:space-between;gap:12px}label b{font-weight:500;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}label b,#now label b{color:#ff7b78}
 input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--ac) var(--p,0%),var(--fill) var(--p,0%))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003,0 4px 12px #0003}
+input[type=range]{background:linear-gradient(90deg,#ff5a5a 0 1.5px,#0000 0) 13px 33px/calc((100% - 27.5px)/10) 9px repeat-x,linear-gradient(90deg,#ff4a4a80 0 1px,#0000 0) 13px 33px/calc((100% - 27px)/50) 5px repeat-x;background-clip:content-box;margin-bottom:4px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,#8f0a10,var(--ac) var(--p,0%),var(--fill) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle,#ff2d2f 0 5px,#fff 5.6px);box-shadow:0 1px 2px #0006,var(--gluh)}
 #cv{display:block;width:100%;margin-top:14px;overflow:visible;user-select:none;-webkit-user-select:none}
 #cv text{fill:var(--mu);font-size:11px}#hd{cursor:grab;touch-action:none}
-#lim{display:flex;align-items:center;gap:8px;margin-top:12px}#lim:before{content:"";width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mu);flex:none}#lim.w,#lim.x{color:#fff}#lim.w:before{background:#fff;box-shadow:0 0 10px #fff}#lim.x:before{background:#fff;border-radius:2px;transform:rotate(45deg) scale(.85);box-shadow:none}
+#lim{display:flex;align-items:center;gap:8px;margin-top:12px}#lim:before{content:"";width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mu);flex:none}#lim.w,#lim.x{color:#fff}#lim.w:before{background:var(--ac);box-shadow:0 0 10px var(--ac)}#lim.x:before{background:#fff;border-radius:2px;transform:rotate(45deg) scale(.85);box-shadow:none}
 details{border-radius:26px;margin-top:16px}summary{list-style:none;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;font-weight:600;cursor:pointer;border-radius:24px}
 summary::-webkit-details-marker{display:none}summary:after{content:"";width:9px;height:9px;border:solid var(--mu);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s;margin:-4px 4px 0 0}
 details[open]>summary:after{transform:rotate(225deg);margin-top:4px}.in{padding:0 22px 24px}.in>label:first-child{margin-top:0}
-#ex{margin-top:0;cursor:pointer}#ex>span{align-items:center}#ex strong,#ex i{display:block;font-style:normal}#ex strong{font-size:22px;letter-spacing:-.018em}#ex:has(:checked){box-shadow:var(--ed),inset 0 0 0 1.5px #ffffffb3}
+#ex{margin-top:0;cursor:pointer}#ex>span{align-items:center}#ex strong,#ex i{display:block;font-style:normal}#ex strong{font-size:22px;letter-spacing:-.018em}#ex:has(:checked){box-shadow:var(--ed),inset 0 0 0 1.5px #ff4a4c,0 0 26px -6px #ff1f24}
 .row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px}
-.btn{display:block;width:100%;border:0;border-radius:14px;background:#fff;color:#000;font:inherit;font-weight:600;min-height:50px;margin-top:14px;padding:0 18px}
-.btn.g{background:var(--fill);color:#fff}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:linear-gradient(#e3171d,#c00d13);box-shadow:inset 0 1px 0 #ff9a9a99,0 0 22px -4px #ff1f24;color:#fff;font:inherit;font-weight:600;min-height:50px;margin-top:14px;padding:0 18px}
+.btn.g{background:var(--fill);box-shadow:inset 0 0 0 1px #ff4a4a40;color:#fff}
 ol{padding-left:22px;margin:12px 0;color:var(--mu);font-size:15px}ol li{margin:7px 0}
-#ms{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,90px);opacity:0;background-color:#1c1c1ee6;color:#fff;font-size:15px;font-weight:500;border-radius:22px;padding:12px 20px;width:max-content;max-width:calc(100% - 40px);transition:.35s;pointer-events:none}#ms.on{transform:translate(-50%,0);opacity:1}
-#vs{display:block;width:100%;margin:18px 0 8px}.q{display:inline-block;width:9px;height:9px;border-radius:3px;background:#ffffff4d;margin-right:7px}.q.w{background:#fff;margin-left:18px}
+#ms{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,90px);opacity:0;background-color:#2a0507f2;color:#fff;font-size:15px;font-weight:500;border-radius:22px;padding:12px 20px;width:max-content;max-width:calc(100% - 40px);transition:.35s;pointer-events:none}#ms.on{transform:translate(-50%,0);opacity:1}
+#vs{display:block;width:100%;margin:18px 0 8px}.q{display:inline-block;width:9px;height:9px;border-radius:3px;background:#ff5a5a59;margin-right:7px}.q.w{background:#ff3a3c;box-shadow:var(--gluh);margin-left:18px}
 .off .dim{opacity:.4}.dim{transition:opacity .3s}[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 html:not(.los) .dim,html:not(.los) #sd,html:not(.los) #an,html.los #vb{display:none}
 #vb{margin-top:0}#vb p{margin-top:8px}.btn:disabled{opacity:.45}
-</style></head><body><main>
+/* Film: volle Breite zwischen Titel und erster Karte, Raender laufen weich ins Schwarz */
+#sz{top:calc(env(safe-area-inset-top) + 62px);height:auto;pointer-events:none;-webkit-mask:linear-gradient(#0000,#000 9%,#000 78%,#0000);mask:linear-gradient(#0000,#000 9%,#000 78%,#0000)}#sz:after{content:none}
+#film{display:block;width:100%;max-width:900px;margin:auto;aspect-ratio:1264/340;object-fit:contain;background:none}#film::-webkit-media-controls,#film::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.top{margin-bottom:max(132px,min(100vw,900px)*.269 + 22px)}
+</style></head><body><div id="sz" aria-hidden="true"><video id="film" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="BassBox-Film-Website.jpg" src="BassBox-Film-Website.mp4" tabindex="-1"></video></div><main>
 <div class="top"><h1>BassBox</h1><input class="sw" type="checkbox" id="an" aria-label="Effekt an oder aus"></div>
 <section class="card" id="vb"><h2>Mit der Box verbinden</h2><p class="mu" id="vt" role="status"></p><button class="btn" id="vk">Verbinden</button></section>
 <div class="dim">
@@ -59,9 +69,9 @@ html:not(.los) .dim,html:not(.los) #sd,html:not(.los) #an,html.los #vb{display:n
 <label id="wl" hidden><span>Bass nur in diesem Song<b id="v_wunsch"></b></span><input type="range" id="wunsch" min="-6" max="6" step="1"></label></section>
 <div class="seg" role="group" aria-label="Voreinstellung"><button data-p="0">Sauber</button><button data-p="1">Ballert</button><button data-p="2">Schonend</button></div>
 <section class="card"><h2>Klangkurve</h2><p class="mu">Zieh den Punkt: hoch für mehr Bass, zur Seite für die Tonhöhe.</p>
-<svg id="cv" viewBox="0 0 320 190" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".38"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs>
-<g id="gr"></g><path id="fa" fill="url(#g)"/><path id="li" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #fff9)"/>
-<g id="hd"><circle r="26" fill="transparent"/><circle r="17" fill="#ffffff2e" stroke="#ffffff80"/><circle r="9" fill="#fff"/></g></svg>
+<svg id="cv" viewBox="0 0 320 190" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".95"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs>
+<pattern id="pk" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.35" fill="#fff"/></pattern><mask id="mk"><rect width="320" height="190" fill="url(#pk)"/></mask><g id="gr"></g><path id="fa" fill="url(#g)" mask="url(#mk)"/><path id="li" fill="none" stroke="#ff3a3c" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #ff1f24)"/>
+<g id="hd"><circle r="26" fill="transparent"/><circle r="17" fill="#ff2a2e40" stroke="#ff6a6a"/><circle r="9" fill="#fff"/><circle r="4" fill="#ff2d2f"/></g></svg>
 <p class="mu" id="lim" role="status">Verbinde …</p><div id="s1"></div></section>
 <details><summary>Feineinstellung</summary><div class="in"><div id="s2"></div>
 <div class="row"><div>Phase drehen<p class="mu">Nimm die Stellung mit mehr Bass am Fahrersitz.</p></div><input class="sw" type="checkbox" id="phase" aria-label="Phase drehen"></div>
@@ -116,9 +126,9 @@ async function verlauf(s){const id=s?s.titel+s.artist:"";if(id!=vid){vid=id;V=nu
 const ok=s&&V&&s.dauer>0&&V.some(v=>v>-127);$("vl").hidden=!ok;if(!ok)return;
 const e=V.filter(v=>v>-127).map(v=>10**(v/20)),m=10*Math.log10(e.reduce((a,b)=>a+b)/e.length),z=20*Math.log10(W.ziel/100),n=60,dt=s.dauer/n;let h="";
 for(let i=0;i<n;i++){const a=V.slice(Math.floor(i*dt),Math.max(Math.floor(i*dt)+1,Math.floor((i+1)*dt))).filter(v=>v>-128),x=i*5+.5,past=(i+1)*dt<s.pos;
-const b=a.filter(v=>v>-127);if(!b.length){h+=`<rect x="${x}" y="61" width="4" height="3" rx="1.5" fill="#fff" opacity=".22"/>`;continue}
+const b=a.filter(v=>v>-127);if(!b.length){h+=`<rect x="${x}" y="61" width="4" height="3" rx="1.5" fill="#ff5a5a" opacity=".3"/>`;continue}
 const v=b.reduce((p,c)=>p+c)/b.length/2,g=Math.max(-12,Math.min(12,W.gleich/100*(z-v))),H=d=>Math.max(4,Math.min(64,34+d*2));const o=H(v),k=H(v+g);
-h+=`<rect x="${x}" y="${64-o}" width="4" height="${o}" rx="2" fill="#fff" opacity=".28"/><rect x="${x}" y="${64-k}" width="4" height="${k}" rx="2" fill="#fff" opacity="${past?1:.62}"/>`}
+h+=`<rect x="${x}" y="${64-o}" width="4" height="${o}" rx="1" fill="#ff5a5a" opacity=".32"/><rect x="${x}" y="${64-k}" width="4" height="${k}" rx="1" fill="#ff2d2f" opacity="${past?1:.62}"/>`}
 $("vs").innerHTML=h}
 // Klangkurve
 const X=f=>14+292*Math.log(f/20)/Math.log(10),Y=d=>12+(12-d)*150/30,F=x=>20*Math.pow(10,(x-14)/292);
@@ -150,4 +160,12 @@ let mz;$("mt").onclick=()=>{const b=$("mt");clearTimeout(mz);if(W.mess||b.datase
 const zwei=(id,u,t)=>{const b=$(id),o=b.textContent;let z;b.onclick=()=>{if(b.dataset.j){clearTimeout(z);delete b.dataset.j;b.textContent=o;call(u,post(0,{}));msg(t)}else{b.dataset.j=1;b.textContent="Wirklich löschen? Nochmal tippen";z=setTimeout(()=>{delete b.dataset.j;b.textContent=o},4000)}}};
 zwei("vg","/vergessen","Gelernte Songs gelöscht");zwei("ek","/entkoppeln","Kopplung gelöscht. Entferne sie auch am iPhone.");
 btStart();setInterval(()=>{if(ch&&!busy&&!hold&&!document.hidden)call("/werte")},1500);
+// Film im Kopf der Seite: laeuft nur, wenn er zu sehen ist. Geht der Autostart nicht, bleibt das Standbild und der erste Tipp startet ihn
+(()=>{const v=$("film"),ruhig=matchMedia("(prefers-reduced-motion:reduce)");let da=true;
+const los=()=>{if(ruhig.matches||document.hidden||!da){v.pause();return}if(v.paused)v.play().catch(()=>{})};
+const still=()=>{if(ruhig.matches){v.autoplay=false;v.preload="none";v.pause();if(v.currentTime)v.load()}else los()};
+v.muted=true;still();ruhig.addEventListener("change",still);
+new IntersectionObserver(e=>{da=e[e.length-1].isIntersecting;los()}).observe(v);
+document.addEventListener("visibilitychange",los);
+for(const n of["touchend","click"])document.addEventListener(n,los,{passive:true})})();
 </script></body></html>
