@@ -149,7 +149,7 @@ const l=w.limit>.5;$("lim").className="mu"+(l?" w":"");$("lim").textContent=l?"L
 $("bts").textContent=["Kopple dein iPhone, damit die Box jeden Song erkennt.","Gekoppelt, zurzeit nicht verbunden.","Verbunden. Songs werden automatisch erkannt.","Verbunden, aber das iPhone meldet keine Songs. Lösche die Kopplung hier und am iPhone und kopple neu."][w.bt];
 $("how").hidden=w.bt!=0;$("ek").hidden=w.bt==0;$("gl").textContent=w.gelernt;
 const s=w.song,a=de(w.auto)+" dB";$("ti").textContent=s?s.titel:w.an?"BassBox läuft":"BassBox ist aus";$("ar").textContent=s?s.artist:w.an?"Passt den Bass von selbst an":"";
-$("st").textContent=!w.an?(s?"Aus für diesen Song":""):!s?"Bass gerade "+a:!s.spielt?"Pausiert":s.bekannt?"Song erkannt · Bass jetzt "+a:s.lernt<100?"Lernt diesen Song …":"Gelernt · nächstes Mal sofort passend";
+$("st").textContent=!w.an?(s?"Aus für diesen Song":""):!s?"Bass gerade "+a:!s.spielt?"Pausiert":s.vor&&(s.bekannt||s.lernt>=100)?(w.stil>.5?"Boost":"Clean")+" von der Box gewählt · Bass "+a:s.bekannt?"Song erkannt · Bass jetzt "+a:s.lernt<100?"Lernt diesen Song …":"Gelernt · nächstes Mal sofort passend";
 $("lb").hidden=!s||s.bekannt||!s.spielt||s.lernt>=100;if(s)$("lb").firstChild.style.width=s.lernt+"%";
 $("wl").hidden=!s;if(s&&!hold){$("wunsch").value=s.wunsch;fill("wunsch")}}
 async function call(u,o){busy++;const me=++call.n;try{const r=await box(u,o);if(!r.ok)throw 0;const j=await r.json();pannen=0;if(me==call.n)show(j)}catch(e){if(ch&&++pannen>3)getrennt();$("st").textContent="Keine Verbindung zur Box";if(first)$("ti").textContent="Keine Verbindung"}busy--}call.n=0;
